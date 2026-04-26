@@ -32,3 +32,15 @@ services:
       name: etf-data
       mountPath: /opt/render/project/src/data
       sizeGB: 1
+
+  - type: web
+    name: hacchu
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: ""
