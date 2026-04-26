@@ -1,0 +1,9 @@
+# Python 3.11 〜 3.14 で動作するよう、下限のみ指定して最新ホイールを拾う
+streamlit>=1.37.0
+yfinance>=0.2.50
+pandas>=2.2.3
+numpy>=1.26.4
+plotly>=5.24.1
+anthropic>=0.39.0
+python-dotenv>=1.0.1
+requests>=2.32.3

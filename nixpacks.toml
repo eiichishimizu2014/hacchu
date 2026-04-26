@@ -1,0 +1,23 @@
+# Railway (Nixpacks) build settings
+# Python 3.12 を強制指定して 3.14 系の wheel 問題を回避.
+
+[phases.setup]
+nixPkgs = ["python312", "gcc"]
+
+[phases.install]
+cmds = [
+  "python -m venv --copies /opt/venv",
+  ". /opt/venv/bin/activate && pip install --upgrade pip",
+  ". /opt/venv/bin/activate && pip install -r requirements.txt",
+]
+
+[phases.build]
+cmds = [
+  ". /opt/venv/bin/activate && python -c 'from src.database import init_db; init_db()'",
+]
+
+[start]
+cmd = ". /opt/venv/bin/activate && bash start.sh"
+
+[variables]
+PYTHON_VERSION = "3.12"

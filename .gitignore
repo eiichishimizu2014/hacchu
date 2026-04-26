@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+data/etf_data.db
+data/etf_data.db-journal
+*.log
+.idea/
+.vscode/
